@@ -215,3 +215,256 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 </div>
 </body>
 </html>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Desafio BFTEAM 90 dias</title>
+<meta name="claude:search" content="Página do Desafio BFTEAM de 90 dias com treinos de musculação para público feminino e masculino, do iniciante ao avançado, em versão academia e em casa. A pessoa escolhe público, nível e local e vê as 3 fases, os treinos da semana e um marcador de progresso dos 90 dias.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#000000;--surface:#111111;--ink:#FFFFFF;--muted:#B8B8B8;--line:#2B2B2B;
+  --brand:#E50914;--brand-ink:#FFFFFF;--accent:#E50914;--accent-ink:#FFFFFF;
+  --head:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"Figtree","Segoe UI",Arial,sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 var(--body)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--head);line-height:1.08;margin:0}
+h1{font-weight:800;font-size:clamp(2.4rem,7vw,4.4rem);letter-spacing:-.02em;max-width:14ch}
+h2{font-weight:800;font-size:clamp(1.7rem,4vw,2.5rem);letter-spacing:-.01em;margin-bottom:28px}
+h2::after{content:"";display:block;width:56px;height:5px;background:var(--brand);margin-top:12px}
+h3{font-weight:500;font-size:1.35rem}
+p{margin:0 0 1em;max-width:62ch}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn{display:inline-block;padding:14px 24px;border-radius:10px;font:600 1rem var(--body);text-decoration:none;background:var(--brand);color:var(--brand-ink);border:2px solid var(--brand)}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.full{display:block;text-align:center}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{height:64px;width:auto;display:block}
+.hero{display:grid;gap:40px;padding:36px 0 72px;align-items:center}
+@media(min-width:860px){.hero{grid-template-columns:1.1fr .9fr}}
+.hero p.lead{font-size:1.2rem;color:var(--muted);margin:22px 0 28px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+section{padding:56px 0}
+.steps{display:grid;gap:18px;counter-reset:s;padding:0;list-style:none;margin:0}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps li{counter-increment:s;border-top:3px solid var(--ink);padding-top:14px}
+.steps li::before{content:counter(s);font:800 2rem var(--head);color:var(--brand)}
+.steps p{margin:6px 0 0;color:var(--muted)}
+.plans{display:grid;gap:20px}
+@media(min-width:860px){.plans{grid-template-columns:repeat(3,1fr)}}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column}
+.plan.best{background:var(--brand);border:2px solid var(--brand);color:#fff}
+.plan.best ul,.plan.best .price small{color:#fff}
+.plan.best .btn{background:#fff;color:#000;border-color:#fff}
+.plan.best .tag{background:#000;color:#fff}
+.plan.best a:focus-visible,.final a:focus-visible{outline-color:#fff}
+.plan .tag{align-self:flex-start;background:var(--accent);color:var(--accent-ink);font:600 .85rem var(--body);padding:3px 10px;border-radius:99px;margin-bottom:10px}
+.price{font:800 2.4rem var(--head);margin:10px 0 4px}
+.price small{font:400 1rem var(--body);color:var(--muted)}
+.plan ul{padding-left:1.1em;margin:14px 0 24px;color:var(--muted);flex:1}
+.plan li{margin-bottom:6px}
+.promo{display:grid;gap:28px;background:linear-gradient(135deg,#2a0003 0%,#000 60%);border:2px solid var(--brand);border-radius:18px;padding:28px}
+@media(min-width:860px){.promo{grid-template-columns:1.2fr .8fr;padding:40px;align-items:center}}
+.promo h2{margin-bottom:12px}
+.promo h3{color:var(--brand);font:800 clamp(2rem,5vw,3rem) var(--head);margin:0 0 16px}
+.promo .big{font:800 1.3rem/1.3 var(--head)}
+.promo .tagline{color:var(--muted);font-size:.95rem;margin:0}
+.pricebox{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.pricebox .main{font:800 2.8rem/1 var(--head)}
+.pricebox .card{color:var(--brand);font:800 1.4rem var(--head);margin-top:16px}
+.pricebox small{display:block;color:var(--muted);font-size:.9rem}
+.vagas{display:inline-block;border:1px solid var(--ink);border-radius:99px;padding:2px 12px;font:600 .9rem var(--body);margin:18px 0 14px}
+.pricebox .btn{margin-top:10px}
+.incl{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+@media(min-width:760px){.incl{grid-template-columns:1fr 1fr}}
+.incl li{position:relative;padding:14px 16px 14px 46px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.incl li::before{content:"✓";position:absolute;left:16px;top:14px;color:var(--brand);font-weight:800}
+.art{margin:0;width:100%;max-width:480px;justify-self:center;border:2px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:8px 8px 0 var(--brand);background:#0d0d0d}
+.art svg{display:block;width:100%;height:auto}
+.reg p,.reg li{color:var(--muted);font-size:.95rem}
+.reg h4{margin:18px 0 6px;font:600 1rem var(--body)}
+.reg ul{margin:0 0 .6em;padding-left:1.2em}
+.note{margin-top:20px;color:var(--muted);font-size:.95rem}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font:600 1.1rem var(--body)}
+details p{margin:10px 0 0;color:var(--muted)}
+.final{text-align:center;padding:64px 20px;background:var(--brand);color:#fff;border-radius:18px;margin-bottom:56px}
+.final .btn{background:#fff;color:#000;border-color:#fff}
+.final .btn.alt{background:transparent;color:#fff}
+.final h2::after{margin-inline:auto;background:#fff}
+.final h2{margin-inline:auto}
+.final .cta-row{justify-content:center}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.9rem}
+
+.brand-t{font:800 1.4rem var(--head);letter-spacing:.04em}
+.brand-t b{color:var(--brand)}
+.lead{font-size:1.15rem;color:var(--muted);margin:18px 0 0}
+.ctrl{display:grid;gap:16px;margin:28px 0 8px}
+.ctrl fieldset{border:0;padding:0;margin:0}
+.ctrl legend{font:600 .9rem var(--body);color:var(--muted);margin-bottom:8px;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{font:600 1rem var(--body);padding:10px 18px;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.sum{display:grid;gap:12px;margin:24px 0}
+@media(min-width:760px){.sum{grid-template-columns:repeat(3,1fr)}}
+.sum div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.sum small{display:block;color:var(--muted);font-size:.85rem}
+.sum strong{font:800 1.15rem var(--head)}
+.tw{overflow-x:auto;margin-bottom:12px}
+.ph{width:100%;border-collapse:collapse;font-size:.95rem;min-width:560px}
+.ph th{text-align:left;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--ink)}
+.ph td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.days{display:grid;gap:16px}
+@media(min-width:760px){.days{grid-template-columns:repeat(2,1fr)}}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.day h3{font-size:1.15rem;margin-bottom:10px}
+.day ol{margin:0;padding-left:1.3em}
+.day li{margin-bottom:5px}
+.track{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-top:14px}
+.track button{aspect-ratio:1;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:600 .8rem var(--body);cursor:pointer}
+.track button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.box{border-left:4px solid var(--brand);background:var(--surface);padding:14px 18px;border-radius:0 10px 10px 0;color:var(--muted);margin:0}
+.int{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:var(--brand);color:#fff;font:600 .75rem var(--body)}
+.leg dl{margin:0 0 12px}
+.leg dt{font:600 1rem var(--body)}
+.leg dd{margin:2px 0 0;color:var(--muted)}
+.alo{color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="brand-t"><b>BF</b>TEAM</span>
+    <a class="btn alt" href="index.html">Voltar ao projeto</a>
+  </header>
+  <main>
+    <section style="padding-top:24px">
+      <h1>Seu desafio de 90 dias</h1>
+      <p class="lead">Escolha o público, o nível e o local de treino. Os treinos seguem 3 fases, com uma semana final de avaliação.</p>
+      <div class="ctrl">
+        <fieldset><legend>Público</legend><div class="seg" data-k="g"><button data-v="f">Feminino</button><button data-v="m">Masculino</button></div></fieldset>
+        <fieldset><legend>Nível</legend><div class="seg" data-k="n"><button data-v="ini">Iniciante</button><button data-v="int">Intermediário</button><button data-v="ava">Avançado</button></div></fieldset>
+        <fieldset><legend>Local</legend><div class="seg" data-k="l"><button data-v="ac">Academia</button><button data-v="ca">Em casa</button></div></fieldset>
+      </div>
+    </section>
+    <section id="out" style="padding-top:8px"></section>
+    <section>
+      <h2>Marque seus 90 dias</h2>
+      <p>Toque no número de cada dia concluído. O progresso fica salvo neste aparelho.</p>
+      <strong id="cnt"></strong>
+      <div class="track" id="track"></div>
+    </section>
+    <section>
+      <p class="box">Este é um treino de referência geral. Se você tem lesão, doença ou dor, procure avaliação médica antes de começar, e aprenda a execução de cada exercício com um profissional. Menores de 18 anos devem ter autorização dos responsáveis e acompanhamento.</p>
+    </section>
+    <section class="final">
+      <h2>Quer um plano só seu?</h2>
+      <p style="margin-inline:auto">No Projeto Verão BFTEAM 90 dias, o treino é montado para o seu objetivo, com acompanhamento e ajustes.</p>
+      <div class="cta-row">
+        <a class="btn" href="index.html#planos">Conhecer o projeto</a>
+        <a class="btn alt" href="https://wa.me/5575982070534" rel="noopener">Falar no WhatsApp</a>
+      </div>
+    </section>
+  </main>
+  <footer>© BFTEAM · Bruno França Coach &amp; Performance.</footer>
+</div>
+<script>
+const G={
+quad:"Agachamento livre|Agachamento com mochila;Leg press 45°|Agachamento búlgaro;Cadeira extensora|Agachamento isométrico na parede;Afundo com halteres|Afundo alternado;Step-up no banco|Step-up em degrau",
+post:"Stiff com barra|Stiff unilateral com mochila;Mesa flexora|Flexão de perna deitada com toalha;Levantamento terra romeno|Good morning com mochila;Cadeira flexora|Ponte com apoio de um pé",
+gluteo:"Elevação pélvica|Ponte de glúteo;Abdução na máquina|Abdução deitada de lado!;Coice no cabo|Coice em quatro apoios!;Agachamento sumô|Agachamento sumô com pausa;Passada longa|Passada longa",
+peito:"Supino reto|Flexão de braço;Supino inclinado com halteres|Flexão com pés elevados;Crucifixo na máquina|Flexão com pegada aberta;Crossover no cabo|Flexão diamante",
+costas:"Puxada frontal|Remada curvada com mochila;Remada baixa|Remada unilateral com mochila;Remada curvada com barra|Superman com pausa;Puxada neutra|Remada com elástico;Pullover na polia|Pullover com mochila no chão!",
+ombro:"Desenvolvimento com halteres|Pike push-up;Elevação lateral|Elevação lateral com garrafas;Elevação frontal|Elevação frontal com garrafas;Crucifixo inverso|Crucifixo inverso com garrafas",
+biceps:"Rosca direta|Rosca com mochila;Rosca martelo|Rosca martelo com garrafas;Rosca scott|Rosca concentrada",
+triceps:"Tríceps na corda|Mergulho na cadeira;Tríceps testa|Tríceps francês com mochila;Tríceps no banco|Flexão fechada",
+core:"Prancha|Prancha;Elevação de pernas|Elevação de pernas;Abdominal na polia|Abdominal crunch;Prancha lateral|Prancha lateral",
+pant:"Panturrilha em pé|Panturrilha em pé no degrau;Panturrilha sentada|Panturrilha unilateral"};
+const T={
+ini:{d:"3 dias por semana (ex.: seg, qua, sex)",
+m:["Treino A · Corpo inteiro:quad1,peito1,costas1,ombro1,triceps1,core1","Treino B · Corpo inteiro:post1,costas2,peito1,biceps1,core1","Treino C · Corpo inteiro:quad1,peito1,costas1,ombro2,core1"],
+f:["Treino A · Corpo inteiro:gluteo2,quad1,costas1,ombro1,core1","Treino B · Corpo inteiro:post1,gluteo1,peito1,costas1,ombro1,core1","Treino C · Corpo inteiro:quad1,gluteo2,ombro1,triceps1,core1"]},
+int:{d:"4 dias por semana (ex.: seg, ter, qui, sex)",
+m:["Treino A · Peito e costas:peito3,costas2,triceps1","Treino B · Inferiores:quad2,post2,pant1,core1","Treino C · Ombros e costas:ombro3,costas2,biceps1","Treino D · Peito, ombros e braços:peito2,ombro2,triceps1,biceps1"],
+f:["Treino A · Glúteo e posterior:gluteo3,post2,core1","Treino B · Ombros e costas:ombro2,costas2,biceps1,triceps1","Treino C · Quadríceps e glúteo:quad2,gluteo3,pant1","Treino D · Ombros e abdômen:ombro2,peito1,costas1,core3"]},
+ava:{d:"5 dias por semana (seg a sex)",
+m:["Treino A · Peito e tríceps:peito3,ombro1,triceps2","Treino B · Costas e bíceps:costas4,biceps2","Treino C · Pernas:quad3,post2,pant1","Treino D · Ombros e core:ombro3,peito1,core2","Treino E · Costas e peito:costas2,peito2,biceps1,triceps1"],
+f:["Treino A · Glúteo e posterior:gluteo3,post2,pant1","Treino B · Ombros e costas:ombro3,costas2,biceps1","Treino C · Quadríceps, glúteo e core:quad2,gluteo2,pant1,core1","Treino D · Ombros, peito e abdômen:ombro2,peito1,triceps1,core2","Treino E · Glúteo e abdômen:gluteo3,post1,core2"]}};
+const P={
+ini:[["2 séries de 12 a 15","60 s","RIR 4"],["3 séries de 10 a 12","60 a 75 s","RIR 3"],["3 séries de 8 a 12","75 s","RIR 2 a 3"],["2 séries de 12, carga leve","60 s","RIR 5"]],
+int:[["3 séries de 12 a 15","60 s","RIR 3"],["3 a 4 séries de 10 a 12","75 s","RIR 2 a 3"],["4 séries de 8 a 10","90 s","RIR 1 a 2"],["3 séries de 10, carga leve","60 s","RIR 4"]],
+ava:[["4 séries de 10 a 12","60 a 75 s","RIR 2 a 3"],["4 séries de 8 a 10","90 s","RIR 2"],["4 a 5 séries de 6 a 8","90 a 120 s","RIR 1 a 2"],["3 séries de 10, carga leve","60 s","RIR 4"]]};
+const PH=[["Fase 1 · Adaptação","Dias 1 a 28 (semanas 1 a 4)"],["Fase 2 · Progressão","Dias 29 a 56 (semanas 5 a 8)"],["Fase 3 · Intensificação","Dias 57 a 84 (semanas 9 a 12)"],["Semana final · Avaliação","Dias 85 a 90"]];
+const C={ini:"Caminhada ou bicicleta leve, 2 vezes por semana, de 20 a 30 minutos.",int:"Cardio moderado, 2 a 3 vezes por semana, de 25 a 35 minutos.",ava:"2 sessões de intervalado (15 a 20 minutos) e 1 de cardio leve (30 a 40 minutos) por semana."};
+const NM={ini:"Iniciante",int:"Intermediário",ava:"Avançado"};
+const s={g:"f",n:"ini",l:"ac",d:"n"};
+function pick(k,i,home){const a=G[k].split(";"),p=a[i%a.length].split("|");return {n:(home?p[1]:p[0]).replace(/!$/,""),iso:/!$/.test(p[1])}}
+function isoPick(k,i,home){const a=G[k].split(";").filter(x=>/!$/.test(x)),p=a[i%a.length].split("|");return {n:(home?p[1]:p[0]).replace(/!$/,""),iso:true}}
+function fstGroup(k,c){return s.n==="ava"&&c>=3&&((s.g==="f"&&k==="gluteo")||(s.g==="m"&&k==="costas"))}
+const GN={quad:"Quadríceps",post:"Posterior de coxa",gluteo:"Glúteos",peito:"Peito",costas:"Costas",ombro:"Ombros",biceps:"Bíceps",triceps:"Tríceps",core:"Abdômen",pant:"Panturrilha"};
+const ST={quad:"em pé, segure o pé atrás e leve o calcanhar em direção ao glúteo, com os joelhos juntos.",post:"sentado ou em pé, com uma perna estendida à frente, incline o tronco com a coluna reta até sentir a parte de trás da coxa.",gluteo:"deitado de costas, cruze o tornozelo sobre o joelho oposto (posição do número 4) e puxe a coxa em direção ao peito.",peito:"apoie o antebraço em uma parede ou batente, com o cotovelo na altura do ombro, e gire o tronco para o lado oposto.",costas:"segure um apoio firme à frente com uma das mãos (poste, barra ou espaldar), leve o quadril para trás e deixe o peito descer em direção ao chão, alongando o lado das costas que está trabalhando.",ombro:"leve um braço esticado à frente do corpo, cruzando o peito, e puxe com o outro braço.",biceps:"com o braço estendido à frente e a palma para cima, puxe os dedos para baixo com a outra mão.",triceps:"com o braço dobrado atrás da cabeça, puxe o cotovelo com a outra mão.",core:"deitado de bruços, apoie as mãos no chão e estenda os braços até onde for confortável (posição da cobra).",pant:"de frente para a parede, com a perna de trás estendida e o calcanhar no chão, incline o corpo para frente."};
+const BS={"Abdução na máquina":"em cócoras (agachamento profundo), com os pés um pouco mais afastados que os ombros, empurre os joelhos para fora com os cotovelos e mantenha o tronco ereto; apoie-se em algo firme se precisar.","Pullover na polia":"segure um apoio firme à frente com as duas mãos (poste, barra ou espaldar), com os braços estendidos, leve o quadril para trás e deixe o peito descer em direção ao chão.","Pullover com mochila no chão":"segure um apoio firme à frente com as duas mãos (poste, barra ou espaldar), com os braços estendidos, leve o quadril para trás e deixe o peito descer em direção ao chão."};
+const FOC={f:["gluteo","ombro"],m:["costas","ombro","peito"]};
+const ISO=["quad","post","ombro","core"];
+const D={"Pirâmide crescente":"Aumente a carga e reduza as repetições a cada série (ex.: 12, 10, 8, 6).","Drop-set":"Na última série, ao chegar perto da falha, reduza a carga em 20% a 30% e continue sem descansar, de 1 a 2 vezes.","Pico de contração (até 4 s)":"No ponto de maior contração do músculo, segure de 1 a 4 segundos antes de voltar, com controle.","Isometria":"Na última série, segure a posição de maior tensão por 10 a 20 segundos antes de finalizar.","FST-7":"Aplique só no último exercício do grupo muscular, depois dos exercícios básicos e multiarticulares, de preferência um exercício isolado em máquina ou cabo. Faça 7 séries de 8 a 12 repetições, com 30 a 45 segundos de descanso, carga moderada e movimento controlado. Alongue o músculo trabalhado em todos os intervalos. Em exercícios unilaterais, faça as 7 séries de um lado, com o alongamento do mesmo lado após cada série, e depois as 7 séries do outro lado. Em exercícios bilaterais, faça as 7 séries seguidas."};
+function tags(it){
+  const t=it.map(()=>null),L=s.n,gd=s.g;
+  if(L==="int"){
+    t[0]="Pirâmide crescente";
+    let k=-1;it.forEach((e,i)=>{if(FOC[gd].includes(e.g)&&e.g!=="core")k=i});
+    if(k<0)it.forEach((e,i)=>{if(e.g!=="core"&&e.g!=="pant")k=i});
+    if(k>0)t[k]="Drop-set";
+  }
+  if(L==="ava"){
+    const cnt={},last={};
+    it.forEach((e,i)=>{cnt[e.g]=(cnt[e.g]||0)+1;last[e.g]=i});
+    for(const g in last){
+      const fst=fstGroup(g,cnt[g]);
+      t[last[g]]=fst?"FST-7":(ISO.includes(g)?"Isometria":"Pico de contração (até 4 s)");
+    }
+  }
+  return t;
+}
+const DIA={b:["Dia bom","Faça o planejado e, se sobrar mais repetições do que o RIR da fase, suba a carga na série seguinte. Não acrescente séries além do plano."],n:["Dia normal","Mantenha o RIR da fase e ajuste a carga série a série para chegar nele."],r:["Dia difícil","Reduza a carga em 5% a 10% e mantenha as repetições, ou faça 1 série a menos por exercício. Termine cada série com 1 repetição a mais em reserva do que a tabela indica. Não pule o treino."]};
+function render(){
+  document.querySelectorAll(".seg").forEach(b=>b.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",s[b.dataset.k]===x.dataset.v)));
+  const t=T[s.n],home=s.l==="ca";
+  let h='<div class="sum"><div><small>Frequência</small><strong>'+t.d+'</strong></div><div><small>Cardio</small><strong>'+C[s.n]+'</strong></div><div><small>Nos outros dias</small><strong>Caminhada leve e mobilidade</strong></div></div>';
+  h+='<h2>As 3 fases</h2><div class="tw"><table class="ph"><tr><th>Fase</th><th>Séries e repetições</th><th>Descanso</th><th>RIR</th></tr>';
+  PH.forEach((f,i)=>{const p=P[s.n][i];h+='<tr><td><strong>'+f[0]+'</strong><br>'+f[1]+'</td><td>'+p[0]+'</td><td>'+p[1]+'</td><td>'+p[2]+'</td></tr>'});
+  h+='</table></div><p>RIR é quantas repetições você ainda conseguiria fazer ao terminar a série: RIR 3 significa que sobraram cerca de 3. Na semana final, além do treino leve, faça os testes: máximo de agachamentos e flexões, tempo de prancha, medidas e fotos.</p>';
+  if(home)h+='<p>Em casa, use mochila com livros e garrafas com água como carga. Para progredir, aumente as repetições, faça a descida em 3 segundos e dê pausas de 1 segundo na parte mais difícil do movimento.</p>';
+  h+='<h2>Ajuste o treino ao seu dia</h2><p>A carga certa é a que deixa você terminar a série com o RIR indicado na tabela da sua fase. Escolha como você está hoje:</p><div class="seg">'+["b","n","r"].map(k=>'<button data-d="'+k+'" aria-pressed="'+(s.d===k)+'">'+DIA[k][0]+'</button>').join("")+'</div><p style="margin-top:12px">'+(s.n==="ini"&&s.d==="r"?"Reduza a carga em 5% a 10%, mantendo todas as séries e repetições. Termine cada série com 1 repetição a mais em reserva do que a tabela indica. Não pule o treino.":DIA[s.d][1])+(s.n==="ava"&&s.d==="b"?" No avançado, em dia bom, leve até a falha (RIR 0) a última série de cada um dos 3 primeiros exercícios do treino, mantendo a boa técnica. "+(s.g==="f"?"Nos treinos A e E, o 3º exercício é o do FST-7, que segue o método próprio, então a falha vale só para os 2 primeiros. ":"")+"Nos demais exercícios, siga o RIR da fase.":"")+'</p><p>Se sentir dor ou desconforto na articulação, pare o exercício e troque por uma versão mais leve. Fora dos intensificadores'+(s.n==="ava"?' e da regra do dia bom':'')+', evite chegar à falha (RIR 0).</p>';
+  h+='<h2>Seus treinos da semana · '+NM[s.n]+(home?' · em casa':' · academia')+'</h2><p>Foco do treino: '+(s.g==="f"?"glúteos, ombros e abdômen":"costas, ombros e peito")+'.</p><div class="days">';
+  const used=[],gs=[];
+  t[s.g].forEach((d,di)=>{const x=d.split(":"),it=[];
+    x[1].split(",").forEach(g=>{const m=g.match(/^([a-z]+)(\d)$/),k=m[1],c=+m[2],tmp=[];for(let i=0;i<c;i++)tmp.push(pick(k,di+i,home));if(fstGroup(k,c)&&!tmp.some(e=>e.iso))tmp[c-1]=isoPick(k,di,home);tmp.sort((a,b)=>a.iso-b.iso);tmp.forEach(e=>it.push({g:k,n:e.n}))});
+    const tg=tags(it);
+    h+='<article class="day"><h3>'+x[0]+'</h3><ol>'+it.map((e,i)=>{if(tg[i]&&!used.includes(tg[i]))used.push(tg[i]);if(!gs.includes(e.g))gs.push(e.g);return '<li>'+e.n+(tg[i]?' <span class="int">'+tg[i]+'</span>':'')+(tg[i]==="FST-7"?(BS[e.n]?'<br><small class="alo">Bilateral: faça as 7 séries seguidas, alongando por 30 s logo após cada série. Alongamento: '+BS[e.n]+'</small>':'<br><small class="alo">Unilateral: faça as 7 séries de um lado, alongando esse lado por 30 s logo após cada série, e depois repita as 7 séries do outro lado. Alongamento: '+ST[e.g]+'</small>'):'')+(s.n==="ava"&&s.d==="b"&&i<3&&tg[i]!=="FST-7"?'<br><small class="alo">Dia bom: última série até a falha (RIR 0).</small>':'')+'</li>'}).join("")+'</ol></article>'});
+  h+='</div><p style="margin-top:16px">Comece cada treino com 5 a 10 minutos de aquecimento leve e uma ou duas séries de preparação do primeiro exercício. Repita a semana de treinos até o fim da fase.</p>';
+  if(used.length){h+='<h2>Intensificadores</h2><p>'+(s.n==="int"?'Use a partir da Fase 2 (dia 29).':'Pico de contração e isometria a partir da Fase 2 (dia 29). O FST-7 entra na Fase 3 (dia 57).')+'</p><div class="leg">'+used.map(u=>'<dl><dt>'+u+'</dt><dd>'+D[u]+'</dd></dl>').join("")+'</div>'}
+  h+='<h2>Descanso ativo: alongamentos</h2><p>No intervalo entre as séries, faça 30 segundos de alongamento do músculo que acabou de trabalhar, sem dor, e volte para a próxima série. No FST-7, alongue em todos os intervalos.</p><div class="leg">'+gs.map(g=>'<dl><dt>'+GN[g]+'</dt><dd>'+ST[g].charAt(0).toUpperCase()+ST[g].slice(1)+'</dd></dl>').join("")+'</div>';
+  h+='<h2>Siglas e termos</h2><div class="leg"><dl><dt>RIR · Repetições em Reserva</dt><dd>Quantas repetições você ainda conseguiria fazer ao terminar a série. RIR 3 significa que sobraram cerca de 3. RIR 0 é a falha.</dd></dl><dl><dt>FST-7 · Fascia Stretch Training, 7 séries</dt><dd>Método com 7 séries no último exercício do grupo muscular, com descanso curto e alongamento entre as séries.</dd></dl><dl><dt>Falha</dt><dd>O ponto em que você não consegue fazer mais nenhuma repetição com boa técnica.</dd></dl><dl><dt>s</dt><dd>Segundos. “30 s” significa 30 segundos.</dd></dl></div>';
+  document.getElementById("out").innerHTML=h;
+}
+document.querySelectorAll(".seg").forEach(b=>b.addEventListener("click",e=>{const v=e.target.dataset.v;if(v){s[b.dataset.k]=v;render()}}));
+document.getElementById("out").addEventListener("click",e=>{const v=e.target.dataset.d;if(v){s.d=v;render()}});
+let done=[];try{done=JSON.parse(localStorage.getItem("bfteam90")||"[]")}catch(e){}
+const tr=document.getElementById("track");
+function cnt(){document.getElementById("cnt").textContent=done.length+" de 90 dias concluídos"}
+for(let i=1;i<=90;i++){const b=document.createElement("button");b.textContent=i;b.setAttribute("aria-label","Dia "+i);b.setAttribute("aria-pressed",done.includes(i));
+  b.onclick=()=>{done=done.includes(i)?done.filter(x=>x!==i):done.concat(i);b.setAttribute("aria-pressed",done.includes(i));cnt();try{localStorage.setItem("bfteam90",JSON.stringify(done))}catch(e){}};tr.appendChild(b)}
+cnt();render();
+</script>
+</body>
+</html>
